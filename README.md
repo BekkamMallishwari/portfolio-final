@@ -1,116 +1,78 @@
-# 🎓 B.Tech Portfolio — Full Stack
+# ✨ Personal Portfolio — Bekkam Mallishwari
 
-Node.js + Express + SQLite backend with contact form and admin panel.
+### A glimpse into my journey, creativity, and growth as a developer.
 
----
+Welcome to my personal portfolio! This space represents who I am, what I build, what I learn, and how I continue growing as a technology enthusiast.
 
+I'm **Bekkam Mallishwari**, an Information Technology undergraduate passionate about software development, full-stack engineering, artificial intelligence, and open-source contributions. My portfolio brings together my projects, experience, education, achievements, and the ideas I'm exploring along the way.
 
-## 📁 Folder Structure
+🌐 **Explore my portfolio:** [Visit the website](https://bekkammallishwari.github.io/portfolio-final/)
 
-```
-portfolio/
-├── server.js          ← Backend server (run this)
-├── package.json       ← Node dependencies
-├── portfolio.db       ← Auto-created SQLite database
-└── public/            ← All frontend files (served automatically)
-    ├── index.html     ← Your portfolio website
-    ├── style.css      ← All styles & animations
-    ├── script.js      ← Frontend JavaScript
-    └── admin.html     ← Admin dashboard
-```
+## About the portfolio
 
----
+| Section | What you'll find |
+| --- | --- |
+| Home | Introduction and professional profile |
+| Experience | Open-source contributions and leadership |
+| Skills | Technologies and tools |
+| Projects | Applications and ideas I've developed |
+| GitHub Activity | Live contribution history |
+| Education | Academic background |
+| Achievements | Certifications and hackathon participation |
+| Contact | Ways to connect and collaborate |
 
-## 🚀 How to Run (3 steps)
+## Featured work
 
-**Step 1 — Install Node.js** (if not installed)
-Download from: https://nodejs.org  → choose LTS version
+- **CampusConnect** — A campus platform for student and faculty accounts, profiles, notifications, and campus activities.
+- **Weather App** — A weather dashboard with forecasts, location lookup, saved cities, and recommendations.
+- **VelixAgent** — A terminal-based AI coding assistant with isolated workspaces and code review tools.
 
-**Step 2 — Install dependencies**
-Open terminal in the `portfolio/` folder:
-```bash
+## Run locally
+
+Use Node.js 20 or newer. Install dependencies and copy the environment template:
+
+```sh
 npm install
+cp .env.example .env
 ```
 
-**Step 3 — Start the server**
-```bash
+Edit `.env` and set a unique admin username, a bcrypt password hash, and a random JWT secret of at least 32 characters. Generate a password hash with:
+
+```sh
+node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 12))" 'your-private-password'
+```
+
+Start the server:
+
+```sh
 npm start
 ```
 
-Terminal will show:
-```
-✅ SQLite database connected (portfolio.db)
-🚀  Server running  →  http://localhost:3000
-🌐  Portfolio       →  http://localhost:3000/index.html
-🔧  Admin Panel     →  http://localhost:3000/admin.html
-🔑  Login           →  admin / admin123
-```
+Open [the portfolio](http://localhost:3000/) or the [Admin Panel](http://localhost:3000/admin). Never commit `.env` or place secrets in browser code.
 
-Open your browser and go to **http://localhost:3000**
+## Admin CMS
 
----
+The protected Admin Panel supports editing portfolio sections, saving drafts, previewing draft changes, and publishing them. Draft content remains separate from public content until published. Admin credentials and the JWT signing key are read from environment variables.
 
-## 🔑 Admin Panel
+The SQLite database is created at `portfolio.db` by default. Set `DATABASE_PATH` and `UPLOAD_DIR` to persistent storage locations when deploying. The server supports authenticated image uploads in JPEG, PNG, WebP, and GIF formats.
 
-URL: **http://localhost:3000/admin.html**
+## Deployment
 
-Default login:
-- Username: `admin`
-- Password: `admin123`
+The included app uses a persistent Express server and SQLite. Deploy it to a Node.js host with persistent storage, such as a configured Render or Railway service, and set `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `JWT_SECRET`, `DATABASE_PATH`, and `UPLOAD_DIR` in the provider's secret settings. Use HTTPS and a long, private admin password.
 
-> ⚠️ **Change your password after first login** using the "Change Password" page!
+GitHub Pages can serve only the static portfolio; it cannot run the Admin API or SQLite database. Vercel's function filesystem is ephemeral and is not suitable for the included SQLite setup. A Vercel deployment requires a managed database and a Vercel-compatible API implementation.
 
-### What you can do:
-| Feature | Description |
-|---------|-------------|
-| Dashboard | See total messages + unread count |
-| Messages | Read and delete contact form submissions |
-| Change Password | Update your admin password securely |
+## Interests
 
----
+- Full-stack development
+- Artificial intelligence and AI agents
+- Data structures and algorithms
+- Open-source contributions
+- Software engineering and problem solving
 
-## 🔌 API Endpoints
+## Connect
 
-| Method | Route | Auth | Description |
-|--------|-------|------|-------------|
-| POST | /api/contact | ❌ | Submit contact form |
-| POST | /api/admin/login | ❌ | Admin login → get token |
-| GET | /api/admin/messages | ✅ | All messages |
-| GET | /api/admin/messages/stats | ✅ | Total & unread count |
-| PUT | /api/admin/messages/:id/read | ✅ | Mark as read |
-| DELETE | /api/admin/messages/:id | ✅ | Delete message |
-| PUT | /api/admin/change-password | ✅ | Change password |
-
----
-
-## ✏️ Customize
-
-1. **Your name**: Search `Your Name Here` in `index.html` and replace
-2. **Initials**: Change `YN` to your initials in `index.html`
-3. **Photo**: Replace the `oval-placeholder` div with:
-   ```html
-   <img src="photo.jpg" alt="Your Name">
-   ```
-   Put `photo.jpg` inside the `public/` folder
-4. **Links**: Update GitHub, LinkedIn, email links in `index.html`
-5. **Colors**: Edit the `:root` block at the top of `style.css`
-6. **JWT Secret**: Change `JWT_SECRET` in `server.js` before going live
-
----
-
-## 🌐 Deploy Free Online
-
-### Render.com (easiest)
-1. Push folder to GitHub
-2. Go to render.com → New Web Service → connect repo
-3. Build command: `npm install`
-4. Start command: `node server.js`
-5. Done! Your portfolio is live.
-
-### Railway.app
-1. Push to GitHub
-2. railway.app → New Project → Deploy from GitHub → auto-detected!
-
----
-
-Built with Node.js · Express · SQLite · HTML · CSS · JS ✦
+- **GitHub:** [BekkamMallishwari](https://github.com/BekkamMallishwari)
+- **LinkedIn:** [Bekkam Mallishwari](https://www.linkedin.com/in/mallishwari-bekkam-90b9a2327/)
+- **LeetCode:** [Mallishwari](https://leetcode.com/u/Mallishwari_2301/)
+- **Portfolio:** [bekkammallishwari.github.io/portfolio-final](https://bekkammallishwari.github.io/portfolio-final/)
