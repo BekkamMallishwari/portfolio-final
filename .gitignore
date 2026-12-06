@@ -1,32 +1,36 @@
 # Dependencies
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# Environment
-.env
-.env.local
-.env.*.local
+# Environment secrets (keep only the safe template)
+.env*
+!.env.example
 
-# OS
+# Local databases and their SQLite sidecars/backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.sql.gz
+
+# Runtime logs and user uploads
+*.log
+logs/
+uploads/
+
+# Operating system and editor files
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*.tmp
+*.bak
 
-# Build
+# Build and deployment caches
 dist/
 build/
-
-# Logs
-logs/
-*.log
-
-# Database
-*.db
-*.db-journal
+.vercel/

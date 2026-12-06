@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Weather dashboard preview</title>
+  <desc id="desc">A bright blue forecast dashboard showing current conditions, wind and humidity, and a seven-day outlook.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08a9df"/><stop offset=".55" stop-color="#0872c4"/><stop offset="1" stop-color="#073878"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff7ae"/><stop offset=".68" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff9e18"/></radialGradient>
+    <filter id="soft" x="-.3" y="-.4" width="1.6" height="1.8"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#062856" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="1200" height="720" rx="22" fill="url(#sky)"/>
+  <path d="M0 0h1200v720H0z" fill="#43b7e6" opacity=".08"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#fff">
+    <text x="55" y="83" font-size="34" font-weight="700">Hyderabad</text>
+    <text x="55" y="127" font-size="20" opacity=".85">Monday · Clear skies</text>
+    <text x="1050" y="125" font-size="78" font-weight="300" text-anchor="end">28°</text>
+    <text x="1055" y="83" font-size="16" opacity=".8" text-anchor="end">CURRENT WEATHER</text>
+  </g>
+  <circle cx="632" cy="285" r="116" fill="#ffe45c" opacity=".28" filter="url(#soft)"/>
+  <g stroke="#ffdf55" stroke-width="9" stroke-linecap="round" opacity=".86">
+    <path d="M632 122v35M632 414v35M469 285h35M760 285h35M517 170l25 25M723 376l25 25M747 170l-25 25M542 376l-25 25"/>
+  </g>
+  <circle cx="632" cy="285" r="83" fill="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="640" cy="372" rx="197" ry="55" fill="#d7f3ff" opacity=".28" filter="url(#soft)"/>
+    <path d="M459 379c-5-32 20-59 54-59 15-49 86-61 119-22 41-20 94 8 95 54 38 4 59 31 49 59H490c-20-5-33-15-31-32Z" fill="#fff"/>
+    <path d="M494 379c-3-18 13-33 30-33 10-29 53-37 75-12 25-11 57 6 57 32 23 2 36 20 29 36H516c-13-3-23-10-22-23Z" fill="#edf8ff"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#e9f7ff" opacity=".96">
+    <text x="57" y="223" font-size="18" opacity=".8">HUMIDITY</text><text x="57" y="259" font-size="24" font-weight="700">52%</text>
+    <text x="57" y="319" font-size="18" opacity=".8">WIND</text><text x="57" y="355" font-size="24" font-weight="700">12 km/h</text>
+    <text x="57" y="415" font-size="18" opacity=".8">PRESSURE</text><text x="57" y="451" font-size="24" font-weight="700">1010 hPa</text>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" filter="url(#shadow)">
+    <g transform="translate(37 516)">
+      <rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/>
+      <circle cx="77" cy="49" r="21" fill="#ffdc4a"/><text x="77" y="105" fill="#eaf7ff" font-size="18">TUE</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">28°</text>
+    </g>
+    <g transform="translate(205 516)"><rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><path d="M48 57c0-12 10-20 22-19 6-17 31-20 42-7 15-7 31 2 32 17 12 2 18 11 14 20H57c-7-2-10-5-9-11Z" fill="#f7fcff"/><text x="77" y="105" fill="#eaf7ff" font-size="18">WED</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">26°</text></g>
+    <g transform="translate(373 516)"><rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><path d="M48 57c0-12 10-20 22-19 6-17 31-20 42-7 15-7 31 2 32 17 12 2 18 11 14 20H57c-7-2-10-5-9-11Z" fill="#f7fcff"/><text x="77" y="105" fill="#eaf7ff" font-size="18">THU</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">25°</text></g>
+    <g transform="translate(541 516)"><rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><path d="M48 57c0-12 10-20 22-19 6-17 31-20 42-7 15-7 31 2 32 17 12 2 18 11 14 20H57c-7-2-10-5-9-11Z" fill="#f7fcff"/><path d="m65 67-5 13m29-13-5 13m29-13-5 13" stroke="#9fe8ff" stroke-width="3"/><text x="77" y="105" fill="#eaf7ff" font-size="18">FRI</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">23°</text></g>
+    <g transform="translate(709 516)"><rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><circle cx="77" cy="49" r="21" fill="#ffdc4a"/><path d="M63 58c0-8 7-13 14-12 4-12 21-14 29-5 10-5 21 1 22 12 8 1 12 7 10 13H70c-5-1-7-4-7-8Z" fill="#f7fcff"/><text x="77" y="105" fill="#eaf7ff" font-size="18">SAT</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">27°</text></g>
+    <g transform="translate(877 516)"><rect width="154" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><circle cx="77" cy="49" r="21" fill="#ffdc4a"/><text x="77" y="105" fill="#eaf7ff" font-size="18">SUN</text><text x="77" y="137" fill="#fff" font-size="22" font-weight="700">29°</text></g>
+    <g transform="translate(1045 516)"><rect width="118" height="165" rx="17" fill="#fff" opacity=".16" stroke="#fff" stroke-opacity=".25"/><path d="M26 57c0-12 10-20 22-19 6-17 31-20 42-7 15-7 31 2 32 17 12 2 18 11 14 20H35c-7-2-10-5-9-11Z" fill="#f7fcff"/><text x="59" y="105" fill="#eaf7ff" font-size="18">MON</text><text x="59" y="137" fill="#fff" font-size="22" font-weight="700">26°</text></g>
+  </g>
+</svg>

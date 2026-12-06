@@ -3,8 +3,14 @@
   "version": "1.0.0",
   "description": "Bekkam Mallishwari Portfolio",
   "homepage": "https://BekkamMallishwari.github.io/portfolio-final",
-  "scripts": {
-    "start": "npx serve -s . -l 3000"
+  "scripts": {"start": "node server.js", "start:background": "node server.js > portfolio-server.log 2>&1 &"},
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^6.0.1"
   },
   "keywords": [],
   "author": "Bekkam Mallishwari",
