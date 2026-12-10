@@ -1,48 +1,70 @@
-# Bekkam Mallishwari — Portfolio
+# Bekkam Mallishwari
 
-Static portfolio pages and the existing admin panel are in `public/`. The Express application is exposed through `index.js` for Vercel and can be run locally with `npm start`.
+**B.Tech IT Student | Full-Stack Developer | AI Enthusiast | Open-Source Contributor**
 
-## Local setup
+🌐 **Portfolio:** [Visit My Website](https://portfolio-final-iota-sand.vercel.app/)
 
-Use Node.js 20 or newer:
+## About Me
 
-```sh
-npm ci
-cp .env.example .env.local
-npm start
-```
+I'm a B.Tech Information Technology student at Vignan Institute of Technology and Science (Class of 2028), with a **9.58 CGPA**.
 
-Set `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, and a random `JWT_SECRET` of at least 32 characters in `.env.local`. Generate a bcrypt hash with:
+I'm passionate about Full-Stack Development, Artificial Intelligence, problem-solving, and open source. I enjoy building practical applications and continuously exploring new technologies.
 
-```sh
-node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 12))" 'your-private-password'
-```
+## Technical Skills
 
-Set `KV_REST_API_URL` and `KV_REST_API_TOKEN` from the Upstash Redis REST credentials. `lib/redis.js` reads those server-side environment variables and constructs the client with `new Redis({ url, token })`. Set `GITHUB_TOKEN` as well; the current `/api/github-activity` endpoint requires it to query GitHub's contribution calendar. Keep all tokens server-side.
+- **Languages:** Python, Java, JavaScript, C
+- **Frontend:** HTML, CSS, React, TypeScript
+- **Backend:** Node.js, Express.js
+- **Databases:** MongoDB, MySQL, Redis
+- **AI/ML:** OpenAI API, LLMs, NLP, Scikit-learn
+- **Tools:** Git, GitHub, Vercel, Cloudinary
 
-## Storage status
+## Featured Projects
 
-Portfolio drafts and published content, including projects and achievements, are stored in a namespaced Upstash Redis hash. Contact submissions are stored as JSON records with a sorted-set inbox index. Admin credentials are bootstrapped from `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` into server-only Redis settings; login continues to use bcrypt and signed JWTs. No browser storage is used as a database.
+**CampusConnect** — A campus Lost & Found application featuring AI-powered item matching, secure chat, location navigation, and reward payments.
 
-### SQLite migration
+**VelixAgent** — An AI-powered coding agent with multiple model providers and file-editing tools.
 
-The migration reads SQLite files in read-only mode. It defaults to `portfolio.db` and never deletes or modifies its source. Install the `sqlite3` command-line tool separately; `npm ci` does not install it:
+**Weather App** — A responsive application for displaying weather information.
 
-```sh
-npm run migrate:redis
-npm run migrate:redis -- --apply
-```
+## Achievements
 
-Use `--source path/to/portfolio.db` to select a different source. Without `--apply`, the command performs a dry run; `--apply` imports only missing content fields and idempotent message IDs. Existing Redis content is not overwritten. Compare the preserved database backups before selecting a different source.
+**SSoC 2026**
+- Rank #58 · 712 points
+- 20 merged PRs · 95th percentile
 
-### Tests
+**GSSoC 2026**
+- Global Rank #1,326 · Top 3%
+- 1,262 points · 6 merged PRs
 
-`npm test` exercises the store and HTTP APIs using a unique temporary Redis key namespace, then removes only that namespace. It requires valid Upstash credentials. `node redis-test.js` performs a read-only `PING` check.
+**Certifications**
+- Programming in Java — NPTEL Elite (75%)
+- Problem Solving through Programming in C — NPTEL
+- Explore AI Basics — Microsoft
+- Explore Generative AI — Microsoft
+- Cambridge English Certificate
 
-Admin password reset email requires `ADMIN_EMAIL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `SITE_URL`. Without those values, sign-in and authenticated password changes remain available, while emailed reset requests return a configuration error.
+## Education
 
-## Vercel
+**Vignan Institute of Technology and Science**
 
-`vercel.json` configures the Vercel Express app: `index.js` exports the Express app as a server function, while files under `public/` are served as static assets by Vercel's CDN. Vercel ignores `express.static()`, which remains useful for local development. API requests are handled by the Express function. Local uploads use Node filesystem storage. On Vercel, authenticated admin uploads validate JPEG, PNG, WebP, or GIF image data up to 5 MB and save it to [Vercel Blob](https://vercel.com/docs/vercel-blob/using-blob-sdk) using the server-side `BLOB_READ_WRITE_TOKEN`; the API returns the Blob URL. Image bytes are not stored in Redis. This repository has not been deployed or verified against a Vercel project.
+B.Tech — Information Technology | 2028
 
-Add the two Upstash variables and admin credentials under the Vercel project's **Settings → Environment Variables**, for the desired deployment environments. Redeploy after setting them. Never put these values in frontend JavaScript or commit `.env.local`.
+CGPA: **9.58/10**
+
+## Currently Learning
+
+Data Structures & Algorithms, Advanced Full-Stack Development, AI Engineering, Machine Learning, and System Design.
+
+## Let's Connect
+
+## Official Social Links
+
+- **Portfolio:** https://portfolio-final-iota-sand.vercel.app/
+- **GitHub:** https://github.com/BekkamMallishwari
+- **LinkedIn:** https://www.linkedin.com/in/mallishwari-bekkam-90b9a2327/
+- **LeetCode:** https://leetcode.com/u/Mallishwari_2301/
+- **X (Twitter):** https://x.com/Mallishwari_23
+---
+
+**Building · Learning · Contributing · Growing 🚀**
