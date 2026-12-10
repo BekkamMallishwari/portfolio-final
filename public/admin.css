@@ -6,3 +6,21 @@ body:has(#loginView:not([hidden])){background:radial-gradient(ellipse at 50% 38%
 .login-panel{background:linear-gradient(145deg,#fff 60%,#f4f8f3);border-color:#d5e3d8;box-shadow:0 18px 50px rgba(45,106,79,.10)}
 .login-panel .button{background:#285e45}
 .login-panel .button:hover{background:#347553}
+.messages-panel{padding:28px}
+.messages-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.messages-heading h2{font-size:1.8rem}
+.messages-heading .muted{margin:6px 0 0}
+.messages-list{display:grid;gap:12px}
+.inbox-card{padding:20px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.inbox-card.unread{border-left:4px solid var(--accent);background:#fcfdfb}
+.inbox-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.inbox-head h3{margin:0 0 4px;font:600 1.25rem 'Cormorant Garamond',serif}
+.inbox-email,.inbox-date{margin:0;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.message-badge{flex:none;padding:5px 9px;border-radius:999px;background:#f1f3ef;color:var(--muted);font-size:.68rem;font-weight:500}
+.message-badge.unread{background:#e7f1e9;color:var(--accent)}
+.inbox-date{display:block;margin-top:12px}
+.inbox-body{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:.88rem}
+.inbox-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.inbox-actions button:disabled{cursor:wait;opacity:.6}
+.inbox-actions .delete-message{color:#a34335}
+@media(max-width:560px){.messages-panel{padding:20px}.messages-heading{align-items:flex-start}.inbox-card{padding:16px}}

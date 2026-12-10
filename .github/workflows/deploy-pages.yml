@@ -1,0 +1,44 @@
+name: GitHub Pages deployment (disabled; Vercel only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Keep this workflow file for history, but never publish a GitHub Pages site.
+    if: ${{ false }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static portfolio files
+        run: |
+          mkdir -p _site/assets _site/site-assets
+          cp index.html style.css script.js github-activity.js content.json photo.jpg nptel.jpg vgntHack.pdf.jpeg cambridge-desktop.pdf klh-ai-hackathon-2026.pdf .nojekyll _site/
+          cp assets/*.svg _site/assets/
+          cp site-assets/* _site/site-assets/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

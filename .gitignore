@@ -1,13 +1,15 @@
 # Dependencies
-node_modules/
+**/node_modules/
 
 # Environment secrets (keep only the safe template)
 .env*
 !.env.example
+!.env.*.example
 
 # Local databases and their SQLite sidecars/backups
 *.db
 *.db-*
+*.db.backup*
 *.sqlite
 *.sqlite-*
 *.sqlite3
@@ -19,6 +21,8 @@ node_modules/
 *.log
 logs/
 uploads/
+!public/uploads/
+!public/uploads/**
 
 # Operating system and editor files
 .DS_Store
@@ -34,3 +38,19 @@ Thumbs.db
 dist/
 build/
 .vercel/
+
+# Local-only maintenance and backup files
+reset-admin-password.js
+*.backup.js
+.vercel
+
+# Private database backups and exports
+private-data/
+
+# Local diagnostics and exported portfolio content
+check-redis-env.js
+inspect-url.js
+test-upstash-https.js
+test-upstash.js
+content.json
+site-assets/

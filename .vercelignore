@@ -1,0 +1,24 @@
+# Local databases, backups, logs, and uploads
+*.db
+*.db-*
+*.db.backup*
+*.sqlite*
+*.dump
+*.sql.gz
+*.log
+logs/
+uploads/
+!public/uploads/
+!public/uploads/**
+
+# Private/local application data and maintenance code
+private-data/
+content.json
+server.backup.js
+scripts/
+
+# Local-only dependency trees and deployment metadata
+**/node_modules/
+.env*
+.git/
+.vercel/
