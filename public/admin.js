@@ -148,6 +148,7 @@ function draw() {
   const scalar = content[current];
   const isList = Array.isArray(scalar);
   const items = isList ? scalar : [scalar];
+  if (current === 'projects') items.forEach(item => { if (item && !Object.prototype.hasOwnProperty.call(item, 'image')) item.image = ''; });
   $('#sectionTitle').textContent = sections[current];
   $('#addItem').hidden = !isList;
   fields.innerHTML = items.map((item, index) => '<article class="edit-card" data-index="' + index + '">' +
@@ -155,7 +156,7 @@ function draw() {
     Object.entries(item || {}).map(([key, value]) => {
       const label = fieldNames[key] || key.replace(/[A-Z]/g, character => ' ' + character.toLowerCase()).replace(/^./, character => character.toUpperCase());
       if (typeof value === 'boolean') return '<label class="check-label"><input data-key="' + esc(key) + '" type="checkbox" ' + (value ? 'checked' : '') + '> ' + esc(label) + '</label>';
-      if (key === 'image' || key === 'certificateImage') return '<label>' + esc(label) + '<input data-key="' + esc(key) + '" type="text" maxlength="3000" value="' + esc(value) + '" placeholder="Upload an image or paste a URL"><input class="upload-control" data-upload="' + esc(key) + '" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>Image file up to 5 MB</small></label>';
+      if (key === 'image' || key === 'certificateImage') return '<div class="image-field"><label>' + esc(label) + '<input data-key="' + esc(key) + '" type="text" maxlength="3000" value="' + esc(value) + '" placeholder="Optional image URL"></label><div class="image-actions"><input class="upload-control" data-upload="' + esc(key) + '" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" class="quiet-button" data-upload-button>Upload Image</button>' + (value ? '<button type="button" class="quiet-button image-remove" data-image-remove>Remove</button>' : '') + '</div><small>PNG, JPG, JPEG or WEBP · up to 5 MB</small>' + (value ? '<img class="image-preview" src="' + esc(value) + '" alt="Image preview">' : '') + '</div>';
       const val = Array.isArray(value) ? value.join(', ') : value;
       if (/description|introduction|^roles$|achievements|responsibilities/i.test(key)) return '<label>' + esc(label) + '<textarea data-key="' + esc(key) + '" rows="' + (key === 'roles' ? 6 : 4) + '" maxlength="3000">' + esc(Array.isArray(value) ? value.join('\n') : val) + '</textarea></label>';
       return '<label>' + esc(label) + '<input data-key="' + esc(key) + '" type="text" maxlength="3000" value="' + esc(val) + '"></label>';
@@ -198,6 +199,14 @@ function draw() {
     } catch (error) {
       status(error.message);
     }
+  }));
+  fields.querySelectorAll('[data-upload-button]').forEach(button => button.addEventListener('click', () => button.closest('.image-field').querySelector('[data-upload]').click()));
+  fields.querySelectorAll('[data-image-remove]').forEach(button => button.addEventListener('click', () => {
+    const card = button.closest('.edit-card');
+    const item = isList ? content[current][Number(card.dataset.index)] : content[current];
+    item[button.closest('.image-field').querySelector('[data-upload]').dataset.upload] = '';
+    draw();
+    status('Image removed. Save draft to keep this change.');
   }));
 }
 

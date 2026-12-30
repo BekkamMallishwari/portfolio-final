@@ -24,5 +24,5 @@
 
 ## Notes
 - Using Formspree for contact form (free service) - works with GitHub Pages static hosting
-- Backend features (admin panel, SQLite DB) won't work on GitHub Pages but can be run locally
+- Backend features (admin panel and APIs) require the configured Node.js deployment; GitHub Pages serves only the static portfolio.
 - For full backend features, consider deploying to Vercel/Render instead

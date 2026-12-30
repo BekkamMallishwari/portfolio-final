@@ -24,3 +24,4 @@ body:has(#loginView:not([hidden])){background:radial-gradient(ellipse at 50% 38%
 .inbox-actions button:disabled{cursor:wait;opacity:.6}
 .inbox-actions .delete-message{color:#a34335}
 @media(max-width:560px){.messages-panel{padding:20px}.messages-heading{align-items:flex-start}.inbox-card{padding:16px}}
+.image-field{margin-top:18px}.image-field label{margin:0 0 7px}.image-actions{display:flex;align-items:center;gap:8px}.image-actions .upload-control{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.image-actions .quiet-button{margin:0}.image-preview{display:block;width:min(100%,260px);height:130px;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin-top:10px;background:#f4f1e8}.image-remove{color:#a34335!important}

@@ -39,7 +39,6 @@ function safeFileExtension(image) {
   if (image.length >= 8 && image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return '.png';
   if (image.length >= 3 && image[0] === 255 && image[1] === 216 && image[2] === 255) return '.jpg';
   if (image.length >= 12 && image.toString('ascii', 0, 4) === 'RIFF' && image.toString('ascii', 8, 12) === 'WEBP') return '.webp';
-  if (image.length >= 6 && /^GIF8[79]a$/.test(image.toString('ascii', 0, 6))) return '.gif';
   return null;
 }
 
@@ -279,10 +278,10 @@ function createApp({ store, config = {}, emailSender = sendResetEmail } = {}) {
     const image = parseUploadedImage(req.body, req.headers['content-type'] || '');
     if (!image?.length) return res.status(400).json({ error: 'Choose an image file.' });
     const ext = safeFileExtension(image);
-    if (!ext) return res.status(400).json({ error: 'Upload a valid JPEG, PNG, WebP, or GIF image.' });
+    if (!ext) return res.status(400).json({ error: 'Upload a valid JPEG, PNG, or WebP image.' });
     const filename = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}${ext}`;
     if (vercelDeployment) {
-      const contentType = { '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' }[ext];
+      const contentType = { '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' }[ext];
       try {
         const blob = await blobPut(`portfolio-images/${filename}`, image, {
           access: 'public',
